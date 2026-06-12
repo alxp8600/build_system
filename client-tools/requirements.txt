@@ -1,0 +1,3 @@
+cryptography>=42.0
+requests>=2.31
+zstandard>=0.22  # 可选, 没有时自动回退 gzip

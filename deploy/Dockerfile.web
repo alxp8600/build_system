@@ -1,0 +1,12 @@
+# 多阶段：先构建静态站，再放进 nginx 镜像（这里只产 dist，由顶层 nginx 容器统一对外提供）
+FROM node:20-alpine AS build
+WORKDIR /web
+COPY package.json /web/
+RUN npm install --no-audit --no-fund
+COPY . /web/
+RUN npm run build
+
+FROM nginx:1.27-alpine
+# 静态产物挂载点；顶层 nginx 通过共享卷或代理来访问
+COPY --from=build /web/dist /usr/share/nginx/html
+EXPOSE 80
